@@ -1,0 +1,5 @@
+-- A doll says hello. self is the doll the runtime is running.
+
+fn init()
+  dsSay("hello")
+end

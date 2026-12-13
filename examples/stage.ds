@@ -1,0 +1,19 @@
+-- Stage sample. The runtime runs init once, then always each frame.
+-- self is the doll name, for example "mira".
+
+fn init()
+  dsSpawn(self)
+  dsSetPos(self, -0.62, 0.16, 0)
+  dsSetStance(self, "ground")
+  dsText2D("title", "Doll", 0.08, 0.08)
+  dsText3D("sign", "hello", 0, 1.6, 0)
+  dsSay("hello")
+end
+
+fn always()
+  if dsSpeaking() then
+    dsSetAnim(self, "talk", 4)
+  else
+    dsSetAnim(self, "stand", 3)
+  end
+end

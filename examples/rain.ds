@@ -1,0 +1,5 @@
+-- Room tone. The same name does not restart the clip.
+
+fn always()
+  dsLoopSound("rain")
+end
