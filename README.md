@@ -164,6 +164,15 @@ Host ids are handled by `doll-runtime`. Math ids run in the VM. Adding a call: [
 | `dsCamera()` | 0 | vec `x, y, z` |
 | `dsCameraYaw()` | 0 | number |
 | `dsCameraPitch()` | 0 | number |
+| `dsAttach(name, point)` | 2 | null. Parents a worn piece. `Both Hands` claims each hand. `Back` claims neither. `hand taken` when the hand is claimed |
+| `dsHold(name, hands)` | 2 | null. `left`, `right`, `both`, or `none` |
+| `dsAttachPoint(name)` | 1 | the point, or `""` |
+| `dsHolds(name)` | 1 | `left`, `right`, `both`, or `""` |
+| `dsHand(name, side, x, y, z)` | 5 | null. Plants `left` or `right` on the wearer. The piece must claim that side |
+| `dsHandPos(name, side)` | 2 | vec, the planted target |
+| `dsSetPose(name, lean, sway, bob)` | 4 | null. Lean and sway in radians, bob a height. Not stage rotation |
+| `dsPose(name)` | 1 | vec `lean, sway, bob` |
+| `dsWearer()` | 0 | the doll id. `russian.vodka` yields `russian` |
 
 ### Show, set by the runtime before the event
 
@@ -195,7 +204,7 @@ A script that has no function of that name is success at the runtime. `ds_find` 
 
 ## Later
 
-The old language also had classes, interfaces, `try` / `catch` / `finally`, lists, and dotted calls (`mira.coffee.hold()`). Those stay in the Magic files under `doll-assets` until a front-end lowers them. The sources to lower from are in `Doll_org/doll-script/`. Order and rules: [../docs/iteration.md](../docs/iteration.md).
+Classes, interfaces, `try` / `catch` / `finally`, lists, and dotted calls (`mira.coffee.hold()`) stay in the Magic files under `doll-assets` until a front-end lowers them. Order and rules: [../docs/iteration.md](../docs/iteration.md).
 
 `script.magic` and `script.js` already on a doll are assets. This compiler reads `.ds` source. It does not read Magic.
 
